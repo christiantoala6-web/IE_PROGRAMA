@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Ingeniería Económica - UAE 2026-2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            uae: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' },
+      startup: { typeset: false }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="h-full flex flex-col text-slate-800">
+
+  <!-- HEADER / BANNER INSTITUCIONAL -->
+  <header class="bg-gradient-to-r from-uae-900 via-uae-800 to-emerald-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="bg-white p-2 rounded-xl shadow-md">
+          <svg class="w-8 h-8 text-uae-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">UNIVERSIDAD AGRARIA DEL ECUADOR</h1>
+          <p class="text-xs text-emerald-200 font-medium">Ingeniería en Computación en Línea | Ingeniería Económica</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-100 border border-emerald-400/30">GRUPO 9</span>
+        <button type="button" onclick="window.print()" class="bg-white/10 hover:bg-white/20 text-white p-2 rounded-lg text-xs font-medium transition flex items-center gap-1 border border-white/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          <span>Imprimir / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTAINER -->
+  <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-6">
+
+    <!-- SIDEBAR -->
+    <aside class="w-full md:w-72 flex-shrink-0">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sticky top-20 space-y-5">
+
+        <!-- PARSER BUTTON -->
+        <button type="button" onclick="switchTopic('parser')" id="nav-parser" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-between group">
+          <span class="flex items-center gap-2 text-sm">
+            <svg class="w-5 h-5 text-emerald-200 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            IA Resolver Enunciado
+          </span>
+          <span class="bg-white/20 text-xs px-2 py-0.5 rounded-full">Pro</span>
+        </button>
+
+        <!-- UNIDAD 1: FUNDAMENTOS -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 px-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>1. Fundamentos
+          </h3>
+          <nav class="space-y-1">
+            <button type="button" onclick="switchTopic('interes-simple')" id="nav-interes-simple" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-slate-700 hover:bg-slate-100">
+              Interés Simple
+            </button>
+            <button type="button" onclick="switchTopic('descuento-simple')" id="nav-descuento-simple" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-slate-700 hover:bg-slate-100">
+              Descuento Simple
+            </button>
+            <button type="button" onclick="switchTopic('interes-compuesto')" id="nav-interes-compuesto" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-slate-700 hover:bg-slate-100">
+              Interés Compuesto
+            </button>
+            <button type="button" onclick="switchTopic('tasas')" id="nav-tasas" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-slate-700 hover:bg-slate-100">
+              1.1 Tasa de Interés y Rendimiento
+            </button>
+            <button type="button" onclick="switchTopic('ecuaciones-valor')" id="nav-ecuaciones-valor" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-slate-700 hover:bg-slate-100">
+              1.2 Ecuaciones de Valor Equivalente
+            </button>
+          </nav>
+        </div>
+
+        <!-- UNIDAD 2 Y 3 -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 px-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>2. Anualidades y 3. Gradientes
+          </h3>
+          <nav class="space-y-1">
+            <button type="button" onclick="switchTopic('anualidades')" id="nav-anualidades" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-slate-700 hover:bg-slate-100">
+              2. Anualidades (Ord. / Anticip.)
+            </button>
+            <button type="button" onclick="return false;" id="nav-gradientes" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-slate-700 hover:bg-slate-100">
+              3. Gradientes (Arit. / Geom.)
+            </button>
+          </nav>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 text-xs text-slate-400 text-center">
+          UAE Proyecto Formativo <br>Ciclo 2026 - 2027
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="flex-1 min-w-0">
+      <div id="main-content-container" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden min-h-[600px] flex flex-col">
+
+        <!-- TOP HEADER BAR -->
+        <div id="topic-header" class="border-b border-slate-200 bg-slate-50/50 p-6 pb-0">
+          <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+            <div>
+              <span id="topic-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-bold tracking-wide uppercase bg-emerald-100 text-emerald-800 mb-2">1. Fundamentos</span>
+              <h2 id="topic-title" class="text-2xl font-bold text-slate-900">Interés Simple</h2>
+              <p id="topic-subtitle" class="text-sm text-slate-500 mt-1">Cálculos financieros fundamentales con crecimiento de capital lineal.</p>
+            </div>
+          </div>
+
+          <!-- SUBTABS BAR -->
+          <div id="subtabs-bar" class="flex space-x-8 border-b border-slate-200 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="switchSubTab('conceptos')" id="subtab-conceptos" class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-700 transition flex items-center gap-2 whitespace-nowrap">
+              <span>Conceptos</span>
+            </button>
+            <button type="button" onclick="switchSubTab('formulas')" id="subtab-formulas" class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-700 transition flex items-center gap-2 whitespace-nowrap">
+              <span>Fórmulas</span>
+            </button>
+            <button type="button" onclick="switchSubTab('calculadora')" id="subtab-calculadora" class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-700 transition flex items-center gap-2 whitespace-nowrap">
+              <span>Calculadora & Gráficos</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBTAB CONTENT CONTAINER -->
+        <div class="p-6 flex-1 flex flex-col">
+
+          <div id="view-conceptos" class="subtab-view space-y-4">
+            <div class="prose max-w-none text-slate-700 space-y-4" id="conceptos-content"></div>
+          </div>
+
+          <div id="view-formulas" class="subtab-view hidden space-y-6">
+            <div id="formulas-content" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <div id="view-calculadora" class="subtab-view hidden space-y-6">
+            <div id="calculadora-content"></div>
+          </div>
+
+          <!-- SPECIAL VIEW: PARSER DE ENUNCIADOS -->
+          <div id="view-parser" class="subtab-view hidden space-y-6">
+            <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="bg-emerald-600 text-white p-2 rounded-xl">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">Módulo Inteligente de Resolución por Enunciado</h3>
+                  <p class="text-xs text-slate-600">Ingresa un enunciado o selecciona uno de los ejercicios prácticos asignados en clase.</p>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Ejercicios de la Guía Práctica de Clase:</p>
+                <div class="flex flex-wrap gap-2" id="preset-buttons"></div>
+              </div>
+
+              <div class="mt-4 space-y-2">
+                <label class="block text-xs font-bold text-slate-700 uppercase">Enunciado a Analizar:</label>
+                <textarea id="input-enunciado" rows="3" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm shadow-sm" placeholder="Ej: ¿Qué capital produce $3,500 por concepto de intereses en 18 meses al 7.5% simple anual?"></textarea>
+                <div class="flex flex-wrap justify-between items-center pt-1 gap-2">
+                  <span class="text-xs text-slate-500">Detecta Capital ($), Interés ($), Tasa (%), Plazo y Variable Desconocida.</span>
+                  <button type="button" onclick="analizarEnunciado()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow transition flex items-center gap-2">
+                    <span>Analizar y Resolver</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="parser-result" class="hidden space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                  <span class="text-xs text-slate-400 font-semibold uppercase">Tema Detectado</span>
+                  <p id="parse-tema" class="text-base font-bold text-emerald-700 mt-1">-</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                  <span class="text-xs text-slate-400 font-semibold uppercase">Incógnita a Calcular</span>
+                  <p id="parse-incognita" class="text-base font-bold text-emerald-700 mt-1">-</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                  <span class="text-xs text-slate-400 font-semibold uppercase">Valores Extraídos</span>
+                  <p id="parse-valores" class="text-xs text-slate-600 mt-1 font-mono">-</p>
+                </div>
+              </div>
+
+              <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 shadow-md text-sm space-y-3 border border-slate-800">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                  <span class="text-emerald-400 font-bold uppercase text-xs">Procedimiento de Resolución Paso a Paso</span>
+                  <span class="text-xs text-slate-500">Formulario PDF Verificado</span>
+                </div>
+                <div id="parse-pasos" class="space-y-2 text-slate-300"></div>
+                <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-lg font-bold text-emerald-400">
+                  <span>Resultado Final:</span>
+                  <span id="parse-resultado" class="text-2xl bg-emerald-950 px-3 py-1 rounded-lg border border-emerald-800">$0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
